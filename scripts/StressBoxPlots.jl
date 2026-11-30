@@ -32,9 +32,33 @@ jld2pathVec = ["data/multipleRuns/26-09-10-10-49-26/(O)/26-09-12-14-42-03_nCells
                 "data/multipleRuns/26-09-10-10-49-26/(R)/26-09-12-13-39-48_nCells=1273_Λ_AA=-0.15_Λ_AB=-0.2_Λ_BB=-0.3_β=0.0_γ=0.05/frameData/systemData099.jld2",#(R)
                 "data/multipleRuns/26-09-10-10-49-26/(S)/26-09-13-03-46-48_nCells=1169_Λ_AA=-0.3_Λ_AB=-0.2_Λ_BB=-0.3_β=0.0_γ=0.05/frameData/systemData099.jld2",#(S)
                 "data/multipleRuns/26-09-10-10-49-26/(T)/26-09-12-14-02-50_nCells=1273_Λ_AA=-0.3_Λ_AB=-0.2_Λ_BB=-0.15_β=0.0_γ=0.05/frameData/systemData099.jld2",#(T)
-                "data/multipleRuns/26-09-10-10-49-26/(U)/26-09-12-14-08-47_nCells=1273_Λ_AA=-0.3_Λ_AB=-0.2_Λ_BB=-0.1_β=0.0_γ=0.05/frameData/systemData099.jld2",#(U)
+                "data/multipleRuns/26-09-10-10-49-26/(U)/26-11-24-08-44-19_nCells=1273_Λ_AA=-0.3_Λ_AB=-0.2_Λ_BB=-0.1_β=0.0_γ=0.05/frameData/systemData099.jld2",#(U)
                 "data/multipleRuns/26-09-10-10-49-26/(V)/26-09-12-13-57-33_nCells=1273_Λ_AA=-0.25_Λ_AB=-0.2_Λ_BB=-0.1_β=0.0_γ=0.05/frameData/systemData099.jld2",#(V)
-                "data/multipleRuns/26-09-10-10-49-26/(KRAS V12 TEST 1)/26-10-21-09-55-13_nCells=1273_Λ_AA=-0.325_Λ_AB=-0.2_Λ_BB=-0.075_β=0.0_γ=0.05/frameData/systemData072.jld2",]#(KRAS V12 TEST 2)
+                # "data/multipleRuns/26-09-10-10-49-26/(KRAS V12 TEST 1)/26-10-21-09-55-13_nCells=1273_Λ_AA=-0.325_Λ_AB=-0.2_Λ_BB=-0.075_β=0.0_γ=0.05/frameData/systemData072.jld2",#(KRAS V12 TEST 2)
+                # "data/multipleRuns/26-09-10-10-49-26/(Kappa=0 test 1)/26-10-27-04-36-33_nCells=1273_Λ_AA=-0.25_Λ_AB=-0.2_Λ_BB=-0.25_β=0.0_γ=0.05/frameData/systemData074.jld2", #(Kappa=0 test 1)
+                # "data/multipleRuns/26-09-10-10-49-26/(Kappa=0 test 2)/26-10-27-18-08-57_nCells=1115_Λ_AA=-0.339_Λ_AB=-0.2_Λ_BB=-0.105_β=0.0_γ=0.05/frameData/systemData053.jld2", #(Kappa=0 test 2)
+                # "data/multipleRuns/26-09-10-10-49-26/(Kappa = 0 test 3)/26-11-06-05-04-18_nCells=1273_Λ_AA=-0.105_Λ_AB=-0.2_Λ_BB=-0.339_β=0.0_γ=0.05/frameData/systemData064.jld2",#(Kappa=0 test 3)
+                # "data/multipleRuns/26-09-10-10-49-26/(Kappa negative test 1)/26-11-11-10-07-10_nCells=1273_Λ_AA=-0.2_Λ_AB=-0.2_Λ_BB=-0.339_β=0.0_γ=0.05/frameData/systemData059.jld2",#"K<0 test 1",
+                # "data/multipleRuns/26-09-10-10-49-26/(Kappa negative test 2)/26-11-11-10-08-21_nCells=1273_Λ_AA=-0.2_Λ_AB=-0.2_Λ_BB=-0.3_β=0.0_γ=0.05/frameData/systemData059.jld2",#"K<0 test 2"
+                # "data/multipleRuns/26-09-10-10-49-26/(Kappa positive test 2)/26-11-11-10-11-00_nCells=1273_Λ_AA=-0.339_Λ_AB=-0.2_Λ_BB=-0.2_β=0.0_γ=0.05/frameData/systemData057.jld2",#"K<0 test 3"
+                # "data/multipleRuns/26-09-10-10-49-26/(Kappa positive test 1)/26-11-11-10-10-06_nCells=1273_Λ_AA=-0.3_Λ_AB=-0.2_Λ_BB=-0.2_β=0.0_γ=0.05/frameData/systemData060.jld2",#"K>0 test 1"
+                # "data/multipleRuns/26-09-10-10-49-26/(Kappa negative test 3)/26-11-11-10-09-15_nCells=1273_Λ_AA=-0.25_Λ_AB=-0.2_Λ_BB=-0.3_β=0.0_γ=0.05/frameData/systemData059.jld2",#"K>0 test 2"
+                ]
+
+parameterLabelVec = ["O","P","Q","R",
+    "S",
+    "T","U","V",
+    # ,"(KRASV12 TEST 2)"
+    # "Kappa=0 test 1",
+    # "Kappa=0 test 2",
+    # "Kappa=0 test 3",
+    # "K<0 test 1",
+    # "K<0 test 2",
+    # "K<0 test 3",
+    # "K>0 test 1",
+    # "K>0 test 2",
+    ]
+
 
 # decide which property we would like to scatter 
 plotPeffOnBoundary = false
@@ -42,7 +66,9 @@ plotξsAcrossMonolayer = false
 plotPeffAcrossMonolayer = false
 plotCSAcrossMonolayer = false
 plotAreasAcrossMonolayer = false
-plotCircularityAcrossMonolayer = true
+plotCircularityAcrossMonolayer = false
+calculatePeffBalance = true
+calculateDevBalance = false
 
 # Orange family — boundary_A relates to exterior
 exteriorColor  = RGB(255/255, 178/255, 102/255)   # light orange (existing)
@@ -61,11 +87,11 @@ if plotPeffOnBoundary
     # Initialise figure: 
     grid = fig[1,1] = GridLayout()
     ax = Axis(grid[1,1],
-        xticks = (1:8,["(O)","(P)","(Q)","(R)","(S)","(T)","(U)","(V)","(KRASV12 TEST 2)"]),
+        xticks = (1:length(parameterLabelVec),parameterLabelVec),
         xlabel = "Simulation label",
-        ylabel = "ξᵢ")
+        ylabel = "Peff")
 
-    parameterLabelVec = ["(O)","(P)","(Q)","(R)","(S)","(T)","(U)","(V)","(KRASV12 TEST 2)"]
+    
 
     for (simIdx, jld2pathString) in enumerate(jld2pathVec)
 
@@ -117,12 +143,10 @@ if plotξsAcrossMonolayer
     # Initialise figure: 
     grid = fig[1,1] = GridLayout()
     ax = Axis(grid[1,1],
-        xticks = (1:8,["(O)","(P)","(Q)","(R)","(S)","(T)","(U)","(V)"]),
+        xticks = (1:length(parameterLabelVec),parameterLabelVec),
         xlabel = "Simulation label",
         ylabel = "ξᵢ")
 
-    parameterLabelVec = ["(O)","(P)","(Q)","(R)","(S)","(T)","(U)","(V)"]
-    # jld2pathVec = jld2pathVec[[1;3:7]] # exclude simulations (P) and (V)
 
     for (simIdx, jld2pathString) in enumerate(jld2pathVec)
 
@@ -132,7 +156,7 @@ if plotξsAcrossMonolayer
         params = load(jld2pathString,"params")
         matrices = load(jld2pathString,"matrices")
 
-        @unpack A, B, C, edgeLabels, cellLabels, P_effs, ξs, boundaryEdges = matrices
+        @unpack A, B, C, edgeLabels, cellLabels, P_effs, ξs, boundaryEdges, cellAreas = matrices
         @unpack nCells = params
 
         # Initialise vectors for each group: 
@@ -153,23 +177,23 @@ if plotξsAcrossMonolayer
         unique!(interfaceBoundaryCells)
         for i in interfaceBoundaryCells
             if cellLabels[i]==0
-                push!(boundaryξs_A, ξs[i])
+                push!(boundaryξs_A, cellAreas[i]*ξs[i])
             elseif cellLabels[i]==1
-                push!(boundaryξs_B, ξs[i])
+                push!(boundaryξs_B, cellAreas[i]*ξs[i])
             end
         end
 
         peripheryCells = unique(getindex.(findall(x -> x != 0, @view(B[:, findall(x -> x!=0, boundaryEdges)])), 1))
         for i in peripheryCells
-            push!(peripheryξs,ξs[i])
+            push!(peripheryξs,cellAreas[i]*ξs[i])
         end
 
         # Fill in values on the interior/exterior 
         for i in 1:nCells
             if cellLabels[i] == 0 && !(i in interfaceBoundaryCells) && !(i in peripheryCells)
-                push!(exteriorξs, ξs[i])
+                push!(exteriorξs, cellAreas[i]*ξs[i])
             elseif cellLabels[i] == 1 && !(i in interfaceBoundaryCells) && !(i in peripheryCells)
-                push!(interiorξs, ξs[i])
+                push!(interiorξs, cellAreas[i]*ξs[i])
             end
         end
 
@@ -204,11 +228,11 @@ if plotPeffAcrossMonolayer
     # Initialise figure: 
     grid = fig[1,1] = GridLayout()
     ax = Axis(grid[1,1],
-        xticks = (1:8,["(O)","(P)","(Q)","(R)","(S)","(T)","(U)","(V)"]),
+        xticks = (1:length(parameterLabelVec),parameterLabelVec),
         xlabel = "Simulation label",
         ylabel = "Peff")
 
-    parameterLabelVec = ["(O)","(P)","(Q)","(R)","(S)","(T)","(U)","(V)"]
+    
 
     for (simIdx, jld2pathString) in enumerate(jld2pathVec)
 
@@ -218,7 +242,7 @@ if plotPeffAcrossMonolayer
         params = load(jld2pathString,"params")
         matrices = load(jld2pathString,"matrices")
 
-        @unpack A, B, C, edgeLabels, cellLabels, P_effs, ξs, boundaryEdges = matrices
+        @unpack A, B, C, edgeLabels, cellLabels, P_effs, ξs, boundaryEdges, cellAreas = matrices
         @unpack nCells = params
 
         
@@ -240,22 +264,22 @@ if plotPeffAcrossMonolayer
         unique!(interfaceBoundaryCells)
         for i in interfaceBoundaryCells
             if cellLabels[i]==0
-                push!(boundaryPeffsA, P_effs[i])
+                push!(boundaryPeffsA, cellAreas[i]*P_effs[i])
             elseif cellLabels[i]==1
-                push!(boundaryPeffsB, P_effs[i])
+                push!(boundaryPeffsB, cellAreas[i]*P_effs[i])
             end
         end
         peripheryCells = unique(getindex.(findall(x -> x != 0, @view(B[:, findall(x -> x!=0, boundaryEdges)])), 1))
         for i in peripheryCells
-            push!(peripheryPeffs,P_effs[i])
+            push!(peripheryPeffs,cellAreas[i]*P_effs[i])
         end
 
         # Fill in values on the interior/exterior 
         for i in 1:nCells
             if cellLabels[i] == 0 && !(i in interfaceBoundaryCells) && !(i in peripheryCells)
-                push!(exteriorPeffs, P_effs[i])
+                push!(exteriorPeffs, cellAreas[i]*P_effs[i])
             elseif cellLabels[i] == 1 && !(i in interfaceBoundaryCells) && !(i in peripheryCells)
-                push!(interiorPeffs, P_effs[i])
+                push!(interiorPeffs, cellAreas[i]*P_effs[i])
             end
         end
 
@@ -281,11 +305,11 @@ if plotAreasAcrossMonolayer
     # Initialise figure: 
     grid = fig[1,1] = GridLayout()
     ax = Axis(grid[1,1],
-        xticks = (1:8,["(O)","(P)","(Q)","(R)","(S)","(T)","(U)","(V)"]),
+        xticks = (1:length(parameterLabelVec),parameterLabelVec),
         xlabel = "Simulation label",
-        ylabel = "Area")
+        ylabel = "Areas")
 
-    parameterLabelVec = ["(O)","(P)","(Q)","(R)","(S)","(T)","(U)","(V)","(KRAS V12 TEST 2)"]
+   
 
     for (simIdx, jld2pathString) in enumerate(jld2pathVec)
 
@@ -358,12 +382,11 @@ if plotCircularityAcrossMonolayer
     # Initialise figure: 
     grid = fig[1,1] = GridLayout()
     ax = Axis(grid[1,1],
-        xticks = (1:8,["(O)","(P)","(Q)","(R)","(S)","(T)","(U)","(V)"]),
+        xticks = (1:length(parameterLabelVec),parameterLabelVec),
         xlabel = "Simulation label",
         ylabel = "Circularity")
 
-    parameterLabelVec = ["(O)","(P)","(Q)","(R)","(S)","(T)","(U)","(V)","(KRAS V12 TEST 2)"]
-
+    
     for (simIdx, jld2pathString) in enumerate(jld2pathVec)
 
         parameterSetLabel = parameterLabelVec[simIdx]
@@ -436,11 +459,11 @@ if plotCSAcrossMonolayer
     # Initialise figure: 
     grid = fig[1,1] = GridLayout()
     ax = Axis(grid[1,1],
-        xticks = (1:8,["(O)","(P)","(Q)","(R)","(S)","(T)","(U)","(V)"]),
+        xticks = (1:length(parameterLabelVec),parameterLabelVec),
         xlabel = "Simulation label",
-        ylabel = "Couple stress")
+        ylabel = "Couple Stress")
 
-    parameterLabelVec = ["(O)","(P)","(Q)","(R)","(S)","(T)","(U)","(V)"]
+    
 
     for (simIdx, jld2pathString) in enumerate(jld2pathVec)
 
@@ -523,5 +546,256 @@ if plotCSAcrossMonolayer
     save(datadir("multipleRuns",dateString,"CoupleStressesBoxPlot.png"),fig)
 
 
+
+end
+
+if calculatePeffBalance
+
+    # Looking at Young-Laplace equation (A8), let's see if there is dominant balance between pairs of terms on RHS.
+    # We expect LHS = 0 when summing over the whole monolayer
+
+    function fmtval(x)
+        s = @sprintf("%.4g", abs(x))
+        # wrap in math mode if scientific notation
+        s = occursin("e", s) ? "\$$(replace(s, "e" => "e^{"))}\$" : s
+        return (x >= 0 ? "+ " : "- ") * s
+    end
+
+    rows = []
+
+    for (simIdx, jld2pathString) in enumerate(jld2pathVec)
+
+        parameterSetLabel = parameterLabelVec[simIdx]
+
+        R = load(jld2pathString,"R")
+        params = load(jld2pathString,"params")
+        matrices = load(jld2pathString,"matrices")
+
+        @unpack nCells,
+                Λ_AA,
+                Λ_BB,
+                Λ_AB = params
+        @unpack cellAreas, 
+                cellPerimeters,
+                cellPressures, 
+                cellTensions, 
+                P_effs, 
+                cellLabels, 
+                edgeLabels,
+                boundaryEdges, 
+                edgeLengths,
+                B = matrices
+
+        peripheryCells = unique(getindex.(findall(x -> x != 0, @view(B[:, findall(x -> x!=0, boundaryEdges)])), 1))
+        compositeBoundaryEdges = findall(x -> x==2, edgeLabels)
+
+        compositeBoundaryLength = sum(edgeLengths[j] for j in compositeBoundaryEdges)
+
+        A_iPeff_A_periph = 0
+        A_iPeff_A_bulk = 0
+        A_iPeff_B = 0
+        A_iPeffTotal = 0
+
+        tensionTerm = 0.5 * compositeBoundaryLength * (Λ_AB  - (Λ_AA + Λ_BB)/2)
+
+        for i in 1:nCells
+
+            A_iPeffTotal += cellAreas[i]*P_effs[i]
+
+            if cellLabels[i] == 0
+
+                if i in peripheryCells
+                    A_iPeff_A_periph += cellAreas[i] * cellPressures[i] + 0.5 * cellPerimeters[i] * (cellTensions[i] + 0.5*Λ_AA)
+                else
+                    A_iPeff_A_bulk += cellAreas[i] * cellPressures[i] + 0.5 * cellPerimeters[i] * (cellTensions[i] + 0.5*Λ_AA)
+                end
+
+
+            elseif cellLabels[i] == 1
+                
+                A_iPeff_B += cellAreas[i] * cellPressures[i] + 0.5 * cellPerimeters[i] * (cellTensions[i] + 0.5*Λ_BB)
+            end
+
+        end
+
+        push!(rows, (parameterSetLabel, A_iPeffTotal, A_iPeff_B,
+                     A_iPeff_A_bulk, A_iPeff_A_periph, tensionTerm))
+
+        # println(parameterSetLabel)
+        # println("ΣᵢAᵢPeffᵢ = ", A_iPeffTotal)
+        # println(" ΣᵢAᵢPeffᴮᵢ = ",A_iPeff_B)
+        # println(" ΣᵢAᵢPeffᴬᵢ, i in bulk = ",A_iPeff_A_bulk)
+        # println(" ΣᵢAᵢPeffᴬᵢ, i  on periphery = ",A_iPeff_A_periph)
+        # println("Tension term = ", tensionTerm)
+
+        # println(A_iPeff_B + A_iPeff_A_bulk + A_iPeff_A_periph + tensionTerm)
+
+
+        # println(A_iPeff_A + A_iPeff_B)
+
+        # println(abs(A_iPeff_A + A_iPeff_B)/(abs(A_iPeff_A)+abs(A_iPeff_B)))
+    end
+
+    # Print LaTeX table
+    println(raw"\begin{tabular}{c|c|c|c|c|c}")
+    println(raw"    Simulation label & $\sum_i A_iP_{\text{eff},i}$ & $\sum_{i\in B} A_iP_{\text{eff},i}^B$ & $\sum_{i\in A_b} A_iP_{\text{eff},i}^A$ & $\sum_{i\in A_p} A_iP_{\text{eff},i}^A$ & $\frac{1}{2}\gamma_{AB}L_{\text{interface}}$ \\")
+    println(raw"    \hline")
+    for (label, total, B_val, A_bulk, A_periph, tension) in rows
+        println("    $label & $(fmtval(total)) & $(fmtval(B_val)) & $(fmtval(A_bulk)) & $(fmtval(A_periph)) & $(fmtval(tension)) \\\\")
+    end
+    println(raw"\end{tabular}")
+
+
+    
+
+end
+
+if calculateDevBalance
+
+
+    function tensorSummary(name, M)
+        evals, evecs = eigen(Symmetric(M))
+        principal = evecs[:, 2]
+        θ = atand(principal[2], principal[1])
+        println("  $name")
+        @printf("    Matrix:       [%+.4g  %+.4g]\n", M[1,1], M[1,2])
+        @printf("                  [%+.4g  %+.4g]\n", M[2,1], M[2,2])
+        @printf("    Determinant:  %+.4g\n", det(M))
+        @printf("    Eigenvalues:  [%+.4g, %+.4g]\n", evals[1], evals[2])
+        @printf("    Principal θ:  %+.1f°\n\n", θ)
+        return evals[2], θ
+    end
+
+    function mfmt(M)
+        @sprintf("\$\\begin{pmatrix} %+.3g & %+.3g \\\\ %+.3g & %+.3g \\end{pmatrix}\$",
+                 M[1,1], M[1,2], M[2,1], M[2,2])
+    end
+
+    tableRows = []
+
+    println(repeat("-", 75))
+
+    for (simIdx, jld2pathString) in enumerate(jld2pathVec)
+
+        parameterSetLabel = parameterLabelVec[simIdx]
+
+        R        = load(jld2pathString, "R")
+        params   = load(jld2pathString, "params")
+        matrices = load(jld2pathString, "matrices")
+
+        @unpack nCells, nEdges, Λ_AA, Λ_BB, Λ_AB, γ = params
+        @unpack cellAreas, cellPerimeters, cellTensions,
+                cellLabels, edgeLabels, edgeLengths, Λs,
+                B, B̄, Aᵀ, A, edgeTangents, boundaryEdges = matrices
+
+        peripheryCells = unique(getindex.(
+            findall(x -> x != 0, @view(B[:, findall(x -> x != 0, boundaryEdges)])), 1))
+
+        I₂ = Matrix(1.0I, 2, 2)
+
+        OP = [edgeTangents[j] * edgeTangents[j]' / edgeLengths[j] for j in 1:nEdges]
+
+        D_A_bulk   = zeros(2,2)
+        D_A_periph = zeros(2,2)
+        D_B        = zeros(2,2)
+        D_total    = zeros(2,2)
+
+        for i in 1:nCells
+
+            T_eff = cellTensions[i]
+            for j in 1:nEdges
+                T_eff += 0.5 * (1/cellPerimeters[i]) * B̄[i,j] * Λs[j] * edgeLengths[j]
+            end
+
+            Jᵢterms = fill(SMatrix{2,2,Float64}(zeros(2,2)), nEdges)
+            for j in 1:nEdges
+                Jᵢterms[j] = B̄[i,j] * (cellTensions[i] + 0.5*Λs[j]) * OP[j]
+            end
+            Jᵢ = sum(Jᵢterms)
+
+            D_total += Jᵢ - 0.5 * cellPerimeters[i] * T_eff * I₂
+
+            edgesOfCell = findall(!iszero, B[i,:])
+            OP_i = sum(OP[j] for j in edgesOfCell; init=zero(SMatrix{2,2,Float64}))
+
+            if cellLabels[i] == 0
+                T_eff_A = cellTensions[i] * (cellPerimeters[i] + Λ_AA/(2*γ))
+                D_i = T_eff_A * (OP_i - 0.5*cellPerimeters[i]*I₂)
+                if i in peripheryCells
+                    D_A_periph += D_i
+                else
+                    D_A_bulk += D_i
+                end
+            elseif cellLabels[i] == 1
+                T_eff_B = cellTensions[i] * (cellPerimeters[i] + Λ_BB/(2*γ))
+                D_B += T_eff_B * (OP_i - 0.5*cellPerimeters[i]*I₂)
+            end
+        end
+
+        intEdges = findall(x -> x == 2, edgeLabels)
+        L_int    = sum(edgeLengths[j] for j in intEdges)
+        γ_AB     = Λ_AB - (Λ_AA + Λ_BB)/2
+        D_int    = γ_AB * (sum(OP[j] for j in intEdges; init=zero(SMatrix{2,2,Float64})) - 0.5*L_int*I₂)
+
+        println("\n $parameterSetLabel")
+        λ_Ab, θ_Ab = tensorSummary("ΣDᵢ (A bulk)",   D_A_bulk)
+        λ_Ap, θ_Ap = tensorSummary("ΣDᵢ (A periph)", D_A_periph)
+        λ_B,  θ_B  = tensorSummary("ΣDᵢ (B cells)",  D_B)
+        λ_i,  θ_i  = tensorSummary("γ_AB · G_int",   D_int)
+        λ_t,  θ_t  = tensorSummary("ΣDᵢ total",      D_total)
+
+        push!(tableRows, (parameterSetLabel,
+                  D_A_bulk,   λ_Ab, θ_Ab, det(D_A_bulk),
+                  D_A_periph, λ_Ap, θ_Ap, det(D_A_periph),
+                  D_B,        λ_B,  θ_B,  det(D_B),
+                  D_int,      λ_i,  θ_i,  det(D_int),
+                  D_total,    λ_t,  θ_t,  det(D_total)))
+    end
+
+    # ---- LaTeX matrix table ----
+    println("\n\n% ---- LaTeX matrix table ----")
+    println(raw"\begin{table}[]")
+    println(raw"\centering\footnotesize")
+    println(raw"\resizebox{\textwidth}{!}{")
+    println(raw"\begin{tabular}{c|c|c|c|c|c}")
+    println(raw"\hline")
+    println(raw"Sim & $\sum_{i\in A_b}\mathsf{D}_i^\mathcal{A}$ & $\sum_{i\in A_p}\mathsf{D}_i^\mathcal{A}$ & $\sum_{i\in B}\mathsf{D}_i^\mathcal{B}$ & $\gamma_{\mathcal{A}\mathcal{B}}\mathsf{G}_\mathrm{int}$ & $\sum_i\mathsf{D}_i$ \\ \hline")
+
+    for (label, M_Ab, λ_Ab, θ_Ab, d_Ab, M_Ap, λ_Ap, θ_Ap, d_Ap, M_B, λ_B, θ_B, d_B, M_i, λ_i, θ_i, d_i, M_t, λ_t, θ_t, d_t) in tableRows
+        println("$label & $(mfmt(M_Ab)) & $(mfmt(M_Ap)) & $(mfmt(M_B)) & $(mfmt(M_i)) & $(mfmt(M_t)) \\\\[10pt]")
+    end
+
+    println(raw"\hline")
+    println(raw"\end{tabular}}")
+    println(raw"\caption{Raw deviatoric stress tensors for each component.}")
+    println(raw"\end{table}")
+
+    # ---- LaTeX eigenvalue/angle table ----
+    println("\n\n% ---- LaTeX eigenvalue/angle table ----")
+    println(raw"\begin{table}[h]")
+    println(raw"\centering\footnotesize")
+    println(raw"\begin{tabular}{c|cc|cc|cc|cc|cc}")
+    println(raw"\hline")
+    println(raw"& \multicolumn{3}{c|}{$\sum_{i\in A_b}\mathsf{D}_i^\mathcal{A}$}")
+    println(raw"& \multicolumn{3}{c|}{$\sum_{i\in A_p}\mathsf{D}_i^\mathcal{A}$}")
+    println(raw"& \multicolumn{3}{c|}{$\sum_{i\in B}\mathsf{D}_i^\mathcal{B}$}")
+    println(raw"& \multicolumn{3}{c|}{$\gamma_{\mathcal{A}\mathcal{B}}\mathsf{G}_\mathrm{int}$}")
+    println(raw"& \multicolumn{3}{c}{$\sum_i\mathsf{D}_i$} \\")
+    println(raw"Sim & $|\lambda|$ & $\theta$ (°) & $\det$ & $|\lambda|$ & $\theta$ (°) & $\det$ & $|\lambda|$ & $\theta$ (°) & $\det$ & $|\lambda|$ & $\theta$ (°) & $\det$ & $|\lambda|$ & $\theta$ (°) & $\det$ \\ \hline")
+
+    for (label, M_Ab, λ_Ab, θ_Ab, d_Ab, M_Ap, λ_Ap, θ_Ap, d_Ap, M_B, λ_B, θ_B, d_B, M_i, λ_i, θ_i, d_i, M_t, λ_t, θ_t, d_t) in tableRows
+        @printf("%s & \$%.4g\$ & \$%+.1f\$ & \$%+.4g\$ & \$%.4g\$ & \$%+.1f\$ & \$%+.4g\$ & \$%.4g\$ & \$%+.1f\$ & \$%+.4g\$ & \$%.4g\$ & \$%+.1f\$ & \$%+.4g\$ & \$%.4g\$ & \$%+.1f\$ & \$%+.4g\$ \\\\\n",
+                label,
+                λ_Ab, θ_Ab, d_Ab,
+                λ_Ap, θ_Ap, d_Ap,
+                λ_B,  θ_B,  d_B,
+                λ_i,  θ_i,  d_i,
+                λ_t,  θ_t,  d_t)
+    end
+
+    println(raw"\hline")
+    println(raw"\end{tabular}")
+    println(raw"\caption{Principal eigenvalue $|\lambda|$ and orientation $\theta$ of each deviatoric stress component, measured from the x-axis.}")
+    println(raw"\end{table}")
 
 end

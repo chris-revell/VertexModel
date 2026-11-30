@@ -30,20 +30,39 @@ include(srcdir("OrderAroundCell.jl")); using .OrderAroundCell
 dateString = "26-09-10-10-49-26"
 # Vector of paths to data we want to calculate from:
  # List of paths to JLD2 files IN ORDER from (O) to (V)
-jld2pathVec = ["data/multipleRuns/26-09-10-10-49-26/(O)/26-09-12-14-42-03_nCells=1273_Λ_AA=-0.2_Λ_AB=-0.2_Λ_BB=-0.2_β=0.0_γ=0.05/frameData/systemData099.jld2", #(O)
-                "data/multipleRuns/26-09-10-10-49-26/(P)/26-09-12-13-53-32_nCells=1273_Λ_AA=-0.1_Λ_AB=-0.2_Λ_BB=-0.25_β=0.0_γ=0.05/frameData/systemData099.jld2",#(P)
-                "data/multipleRuns/26-09-10-10-49-26/(Q)/26-09-12-18-25-13_nCells=1273_Λ_AA=-0.1_Λ_AB=-0.2_Λ_BB=-0.3_β=0.0_γ=0.05/frameData/systemData099.jld2",#(Q)
-                "data/multipleRuns/26-09-10-10-49-26/(R)/26-09-12-13-39-48_nCells=1273_Λ_AA=-0.15_Λ_AB=-0.2_Λ_BB=-0.3_β=0.0_γ=0.05/frameData/systemData099.jld2",#(R)
-                "data/multipleRuns/26-09-10-10-49-26/(S)/26-09-13-03-46-48_nCells=1169_Λ_AA=-0.3_Λ_AB=-0.2_Λ_BB=-0.3_β=0.0_γ=0.05/frameData/systemData099.jld2",#(S)
-                "data/multipleRuns/26-09-10-10-49-26/(T)/26-09-12-14-02-50_nCells=1273_Λ_AA=-0.3_Λ_AB=-0.2_Λ_BB=-0.15_β=0.0_γ=0.05/frameData/systemData099.jld2",#(T)
-                "data/multipleRuns/26-09-10-10-49-26/(U)/26-09-12-14-08-47_nCells=1273_Λ_AA=-0.3_Λ_AB=-0.2_Λ_BB=-0.1_β=0.0_γ=0.05/frameData/systemData099.jld2",#(U)
-                "data/multipleRuns/26-09-10-10-49-26/(V)/26-09-12-13-57-33_nCells=1273_Λ_AA=-0.25_Λ_AB=-0.2_Λ_BB=-0.1_β=0.0_γ=0.05/frameData/systemData099.jld2",#(V)
-                "data/multipleRuns/26-09-10-10-49-26/(Kappa=0 test 1)/26-10-27-04-36-33_nCells=1273_Λ_AA=-0.25_Λ_AB=-0.2_Λ_BB=-0.25_β=0.0_γ=0.05/frameData/systemData074.jld2",#(Kappa=0 test 1)
-                "data/multipleRuns/26-09-10-10-49-26/(Kappa=0 test 2)/26-10-27-18-08-57_nCells=1115_Λ_AA=-0.339_Λ_AB=-0.2_Λ_BB=-0.105_β=0.0_γ=0.05/frameData/systemData053.jld2",]#(Kappa=0 test 2)
+jld2pathVec = [# "data/multipleRuns/26-09-10-10-49-26/(O)/26-09-12-14-42-03_nCells=1273_Λ_AA=-0.2_Λ_AB=-0.2_Λ_BB=-0.2_β=0.0_γ=0.05/frameData/systemData099.jld2", #(O)
+                # "data/multipleRuns/26-09-10-10-49-26/(P)/26-09-12-13-53-32_nCells=1273_Λ_AA=-0.1_Λ_AB=-0.2_Λ_BB=-0.25_β=0.0_γ=0.05/frameData/systemData099.jld2",#(P)
+                # "data/multipleRuns/26-09-10-10-49-26/(Q)/26-09-12-18-25-13_nCells=1273_Λ_AA=-0.1_Λ_AB=-0.2_Λ_BB=-0.3_β=0.0_γ=0.05/frameData/systemData099.jld2",#(Q)
+                # "data/multipleRuns/26-09-10-10-49-26/(R)/26-09-12-13-39-48_nCells=1273_Λ_AA=-0.15_Λ_AB=-0.2_Λ_BB=-0.3_β=0.0_γ=0.05/frameData/systemData099.jld2",#(R)
+                # "data/multipleRuns/26-09-10-10-49-26/(S)/26-09-13-03-46-48_nCells=1169_Λ_AA=-0.3_Λ_AB=-0.2_Λ_BB=-0.3_β=0.0_γ=0.05/frameData/systemData099.jld2",#(S)
+                # "data/multipleRuns/26-09-10-10-49-26/(T)/26-09-12-14-02-50_nCells=1273_Λ_AA=-0.3_Λ_AB=-0.2_Λ_BB=-0.15_β=0.0_γ=0.05/frameData/systemData099.jld2",#(T)
+                # "data/multipleRuns/26-09-10-10-49-26/(U)/26-09-12-14-08-47_nCells=1273_Λ_AA=-0.3_Λ_AB=-0.2_Λ_BB=-0.1_β=0.0_γ=0.05/frameData/systemData099.jld2",#(U)
+                # "data/multipleRuns/26-09-10-10-49-26/(V)/26-09-12-13-57-33_nCells=1273_Λ_AA=-0.25_Λ_AB=-0.2_Λ_BB=-0.1_β=0.0_γ=0.05/frameData/systemData099.jld2",#(V)
+                # "data/multipleRuns/26-09-10-10-49-26/(KRAS V12 TEST 1)/26-10-21-09-55-13_nCells=1273_Λ_AA=-0.325_Λ_AB=-0.2_Λ_BB=-0.075_β=0.0_γ=0.05/frameData/systemData072.jld2",#(KRAS V12 TEST 2)
+                # "data/multipleRuns/26-09-10-10-49-26/(Kappa=0 test 1)/26-10-27-04-36-33_nCells=1273_Λ_AA=-0.25_Λ_AB=-0.2_Λ_BB=-0.25_β=0.0_γ=0.05/frameData/systemData074.jld2", #(Kappa=0 test 1)
+                # "data/multipleRuns/26-09-10-10-49-26/(Kappa=0 test 2)/26-10-27-18-08-57_nCells=1115_Λ_AA=-0.339_Λ_AB=-0.2_Λ_BB=-0.105_β=0.0_γ=0.05/frameData/systemData053.jld2", #(Kappa=0 test 2)
+                # "data/multipleRuns/26-09-10-10-49-26/(Kappa = 0 test 3)/26-11-06-05-04-18_nCells=1273_Λ_AA=-0.105_Λ_AB=-0.2_Λ_BB=-0.339_β=0.0_γ=0.05/frameData/systemData064.jld2",#(Kappa=0 test 3)
+                "data/multipleRuns/26-09-10-10-49-26/(Kappa negative test 1)/26-11-11-10-07-10_nCells=1273_Λ_AA=-0.2_Λ_AB=-0.2_Λ_BB=-0.339_β=0.0_γ=0.05/frameData/systemData059.jld2",#"K<0 test 1",
+                "data/multipleRuns/26-09-10-10-49-26/(Kappa negative test 2)/26-11-11-10-08-21_nCells=1273_Λ_AA=-0.2_Λ_AB=-0.2_Λ_BB=-0.3_β=0.0_γ=0.05/frameData/systemData059.jld2",#"K<0 test 2"
+                "data/multipleRuns/26-09-10-10-49-26/(Kappa positive test 2)/26-11-11-10-11-00_nCells=1273_Λ_AA=-0.339_Λ_AB=-0.2_Λ_BB=-0.2_β=0.0_γ=0.05/frameData/systemData057.jld2",#"K<0 test 3"
+                "data/multipleRuns/26-09-10-10-49-26/(Kappa positive test 1)/26-11-11-10-10-06_nCells=1273_Λ_AA=-0.3_Λ_AB=-0.2_Λ_BB=-0.2_β=0.0_γ=0.05/frameData/systemData060.jld2",#"K>0 test 1"
+                "data/multipleRuns/26-09-10-10-49-26/(Kappa negative test 3)/26-11-11-10-09-15_nCells=1273_Λ_AA=-0.25_Λ_AB=-0.2_Λ_BB=-0.3_β=0.0_γ=0.05/frameData/systemData059.jld2",#"K>0 test 2"
+                ]
 
-
-parameterLabelVec = ["(O)","(P)","(Q)","(R)","(S)","(T)","(U)","(V)","(Kappa=0 test 1)","(Kappa=0 test 2)"]
-
+parameterLabelVec = [
+# "O","P","Q","R",
+#     "S",
+#     "T","U","V",
+    # ,"(KRASV12 TEST 2)"
+    # "Kappa=0 test 1",
+    # "Kappa=0 test 2",
+    # "Kappa=0 test 3",
+    "K negative test 1",
+    "K negative test 2",
+    "K negative test 3",
+    "K positive test 1",
+    "K positive test 2",
+    ]
 plotξs = true
 
 for (simInd, jld2pathString) in enumerate(jld2pathVec)

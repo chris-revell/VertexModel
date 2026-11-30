@@ -186,9 +186,9 @@ function vertexModel(;
         # integrator = init(prob, solver; abstol=abstol, reltol=reltol, save_on=false, save_start=false, save_end=true,verbose=true)
         
         if params.β ==0 
-            abstol = 1e-9
-            reltol = 1e-6
-            sstol = 100.0*abstol # Steady state tolerance for callback
+            abstol = 1e-11
+            reltol = 1e-8
+            sstol = 1e-7 # set independently (see below)
             solver = Tsit5()
             # Set ODE parameters: 
             prob = ODEProblem(model!,
@@ -227,7 +227,7 @@ function vertexModel(;
         ablated = [false]
         
         # Iterate until integrator time reaches max system time 
-        while (integrator.sol.retcode == ReturnCode.Default || integrator.sol.retcode == ReturnCode.Success) && integrator.sol.retcode !=:Terminate
+        while (integrator.sol.retcode == ReturnCode.Default || integrator.sol.retcode == ReturnCode.Success) && integrator.sol.retcode !=:Terminate 
             if ablationToggle==1
                 if outputCounter[1] > 33
                     break
@@ -258,7 +258,18 @@ function vertexModel(;
                 
                 # Update progress on command line 
                 if termSteadyState
-                    println("$(@sprintf("%.3e", maximum(abs.(get_du(integrator))))) < $(@sprintf("%.3e",integrator.p[3])) ?")
+                                     
+                    du = get_du(integrator)
+                    imax = argmax(abs.(du))
+                    kmax = (imax + 1) ÷ 2   # vertex index
+                    println("$(@sprintf("%.3e", abs(du[imax]))) < $(@sprintf("%.3e", integrator.p[3])) ?   dt = $(@sprintf("%.3e", integrator.dt))   vertex = $kmax   minTimeSinceT1 = $(@sprintf("%.3e", minimum(matrices.timeSinceT1)))")
+                    # println("$(@sprintf("%.3e", maximum(abs.(get_du(integrator))))) < $(@sprintf("%.3e",integrator.p[3])) ?")
+                                        k = kmax
+                    edgesK = findall(!iszero, @view matrices.A[:, k])
+                    cellsK = findall(!iszero, @view matrices.C[:, k])
+                    println("   v228 = ", (@sprintf("%.3e", du[2k-1]), @sprintf("%.3e", du[2k])),
+                            "   nCellsAtVertex = ", length(cellsK),
+                            "   edgeLengths = ", [@sprintf("%.4f", matrices.edgeLengths[j]) for j in edgesK])
                 else
                     println("$(@sprintf("%.2f", integrator.t))/$(@sprintf("%.2f", params.tMax)), $(outputCounter[1])/$outputTotal")
                 end    
@@ -325,6 +336,27 @@ function vertexModel(;
                     u_modified!(integrator, true)
                     topologyChange!(R,params,matrices) # Update system matrices after division 
                     spatialData!(R, params, matrices) # Update spatial data after division 
+
+                    # Stop and save the full system state once the target cell number is reached
+                    if params.nCells >= 1273
+                        R = reinterpret(SVector{2,Float64}, integrator.u) # Refresh view in case u was resized by division
+                        println("Reached nCells = $(params.nCells) at t = $(@sprintf("%.3f", integrator.t)). Saving final state and stopping.")
+                        if outputToggle == 1
+                            if frameDataToggle == 1
+                                # Continue the existing frame numbering
+                                jldsave(datadir(folderName, "frameData", "systemData$(@sprintf("%03d", outputCounter[1])).jld2"); matrices, params, R)
+                            end
+                            # Clearly named copy of the final state
+                            jldsave(datadir(folderName, "finalSystemData_nCells$(params.nCells).jld2"); matrices, params, R)
+
+                            if frameImageToggle == 1 || videoToggle == 1
+                                cbar1, cbar2 = visualise(R, integrator.t, fig, ax1, ax2, ax3, cbar1, cbar2, mov, params, matrices, plotCells, scatterEdges, scatterVertices, scatterCells, plotXis, plotForces, plotEdgeMidpointLinks, plotStresses, trackInitialRecoil, plotOrientations)
+                            end
+                            frameImageToggle == 1 ? save(datadir(folderName, "frameImages", "frameImage$(@sprintf("%03d", outputCounter[1])).png"), fig) : nothing
+                        end
+                        outputCounter[1] += 1
+                        break
+                    end
                 end
             end
             # Update cell ages with (variable) timestep used in integration step

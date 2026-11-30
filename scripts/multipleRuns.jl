@@ -84,16 +84,21 @@ end
 # Set desired values for line tensions of this run: 
 # Zero pair as an example: 
 # params.Λ_AA = -0.3389236545682103
-# params.Λ_BB = -0.10480831475885634
+# params.Λ_BB = -0.2
 # params.Λ_AE = -0.3389236545682103
-# params.Λ_BE = -0.10480831475885634
+# params.Λ_BE = -0.2
+# params.Λ_AA = -0.25
+# params.Λ_BB = -0.3
+# params.Λ_AE = -0.25
+# params.Λ_BE = -0.3
 
-# parameterSetLabel = "(Kappa=0 test 2)"
+parameterSetLabel = "(T)"
 # !isdir(datadir("multipleRuns", dateString, parameterSetLabel)) ? mkpath(datadir("multipleRuns", dateString,parameterSetLabel)) : nothing 
 
-# γ = params.γ
+γ = params.γ
 
-# integ1 = vertexModel(initialSystem = "argument",
+# integ1 = vertexModel(#initialSystem = "argument",
+#                     initialSystem = "data/sims/charlie-free-boundaries/26-11-23-17-15-42_nCells=1261_Λ_AA=-0.3_Λ_AB=-0.2_Λ_BB=-0.3_β=0.1_γ=0.05/frameData/systemData001.jld2",
 #                     nCycles = 3.3,
 #                     realCycleTime = 86400.0, 
 #                     viscousTimeScale = 1000.0,
@@ -123,40 +128,40 @@ end
 
 # jldsave(datadir("multipleRuns", dateString, parameterSetLabel, "$(parameterSetLabel)_growthPhase.jld2"); matrices,params,R)
 
-integ2 = vertexModel(#initialSystem = datadir("multipleRuns", dateString, parameterSetLabel, "$(parameterSetLabel)_growthPhase.jld2"),
-                    initialSystem = "data/sims/charlie-free-boundaries/26-10-26-16-12-14_nCells=15_Λ_AA=-0.339_Λ_AB=-0.2_Λ_BB=-0.105_β=0.1_γ=0.05/frameData/systemData097.jld2",
+# integ2 = vertexModel(#initialSystem = datadir("multipleRuns", dateString, parameterSetLabel, "$(parameterSetLabel)_growthPhase.jld2"),
+#                     initialSystem = "data/sims/charlie-free-boundaries/26-11-30-13-04-37_nCells=1261_Λ_AA=-0.3_Λ_AB=-0.2_Λ_BB=-0.3_β=0.1_γ=0.05/finalSystemData_nCells1273.jld2",
+#                     realCycleTime = 86400.0, 
+#                     viscousTimeScale = 1000.0,
+#                     nCycles = 2,
+#                     β = 0.1,
+#                     divisionToggle = 0,
+#                     frameDataToggle = 1,
+#                     frameImageToggle = 0,
+#                     printToggle = 1,
+#                     videoToggle = 1,
+#                     γ=γ,
+#                     R_in = R,
+#                     A_in = matrices.A,
+#                     B_in = matrices.B,
+#                     Λ_AA = params.Λ_AA, 
+#                     Λ_AB = params.Λ_AB,
+#                     Λ_BB = params.Λ_BB,
+#                     Λ_AE = params.Λ_AE, 
+#                     Λ_BE = params.Λ_BE,
+#                     termSteadyState = false, # flag to determine whether simulation terminates once it reaches steady state 
+#                     randomSeed = fixedSeed,
+#                 )
+
+# R = reinterpret(SVector{2,Float64}, integ2.u)
+# (params, matrices) = integ2.p
+
+# jldsave(datadir("multipleRuns", dateString, parameterSetLabel, "$(parameterSetLabel)_noGrowthPhase.jld2"); matrices,params,R)
+
+integ3 = vertexModel(# initialSystem = datadir("multipleRuns", dateString, parameterSetLabel, "$(parameterSetLabel)_noGrowthPhase.jld2"),               
+                    initialSystem = "data/sims/charlie-free-boundaries/26-11-30-13-06-41_nCells=1273_Λ_AA=-0.3_Λ_AB=-0.2_Λ_BB=-0.15_β=0.0_γ=0.05/frameData/systemData008.jld2",
                     realCycleTime = 86400.0, 
                     viscousTimeScale = 1000.0,
-                    nCycles = 2,
-                    β = 0.1,
-                    divisionToggle = 0,
-                    frameDataToggle = 1,
-                    frameImageToggle = 0,
-                    printToggle = 1,
-                    videoToggle = 1,
-                    γ=γ,
-                    R_in = R,
-                    A_in = matrices.A,
-                    B_in = matrices.B,
-                    Λ_AA = params.Λ_AA, 
-                    Λ_AB = params.Λ_AB,
-                    Λ_BB = params.Λ_BB,
-                    Λ_AE = params.Λ_AE, 
-                    Λ_BE = params.Λ_BE,
-                    termSteadyState = false, # flag to determine whether simulation terminates once it reaches steady state 
-                    randomSeed = fixedSeed,
-                )
-
-R = reinterpret(SVector{2,Float64}, integ2.u)
-(params, matrices) = integ2.p
-
-jldsave(datadir("multipleRuns", dateString, parameterSetLabel, "$(parameterSetLabel)_noGrowthPhase.jld2"); matrices,params,R)
-
-integ3 = vertexModel(initialSystem = datadir("multipleRuns", dateString, parameterSetLabel, "$(parameterSetLabel)_noGrowthPhase.jld2"),               
-                    # initialSystem = "data/multipleRuns/26-09-10-10-49-26/(I)/(I)_equilibriumPhase.jld2",
-                    realCycleTime = 86400.0, 
-                    viscousTimeScale = 1000.0,
-                    nCycles = 20,
+                    nCycles = 30,
                     β = 0.0,
                     divisionToggle = 0,
                     frameDataToggle = 1,
@@ -171,4 +176,6 @@ R = reinterpret(SVector{2,Float64}, integ3.u)
 (params, matrices) = integ3.p
 
 jldsave(datadir("multipleRuns", dateString, parameterSetLabel, "$(parameterSetLabel)_equilibriumPhase.jld2"); matrices,params,R)
+
+
 
