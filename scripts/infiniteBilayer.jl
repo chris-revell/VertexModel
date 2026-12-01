@@ -537,9 +537,9 @@ function runBilayer(Λ_vec, Λ_AB, Γ, nRepeats)
                 RGB(1.0, 0.0, 0.0)   # red
             ], 256)
             # Colour bar excluding exterior vertices 
-            # maxabs3 = maximum(abs.(coupleStresses[[3,4]]))
-            # clims3 = (-maxabs3,maxabs3)
-            clims3 = (-3e-9,3e-9)
+            maxabs3 = maximum(abs.(coupleStresses[[3,4]]))
+            clims3 = (-maxabs3,maxabs3)
+            # clims3 = (-3e-4,3e-4)
     
             for n in -nRepeats:nRepeats
                 # Apply the periodic transformation to all vertices
