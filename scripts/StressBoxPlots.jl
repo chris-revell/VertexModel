@@ -73,7 +73,6 @@ calculateDevBalance = false
 # Orange family — boundary_A relates to exterior
 exteriorColor  = RGB(255/255, 178/255, 102/255)   # light orange (existing)
 boundaryAColor = RGB(204/255, 102/255,   0/255)   # darker/burnt orange
-peripheryAColor = RGB(166/255, 120/255,  40/255)  # dark amber/ochre — A cells on the free periphery (distinct from composite-boundary burnt orange)
 
 # Blue family — boundary_B relates to interior
 interiorColor  = RGB(102/255, 178/255, 255/255)   # light blue (existing)
@@ -650,9 +649,12 @@ if calculatePeffBalance
     # Each simulation is one horizontal bar: negative contributions are stacked leftwards from 0,
     # positive contributions rightwards. Since the total is ≈ 0, both sides should have equal length.
     interfaceColor = RGB(0.6, 0.6, 0.6)   # matches :grey used for interfacial terms elsewhere
+    # A periphery: same amber as A bulk, distinguished by diagonal hatching
+    peripheryAHatch = Makie.LinePattern(direction = Vec2f(1, 1), width = 1.5f0, tilesize = (8, 8),
+                                        linecolor = RGBA(0, 0, 0, 0.45), background_color = exteriorColor)
     components = [
         (name = L"\sum_{i\in A_b} A_iP_{\mathrm{eff},i}^A", idx = 4, color = exteriorColor,  textColor = :black),
-        (name = L"\sum_{i\in A_p} A_iP_{\mathrm{eff},i}^A", idx = 5, color = peripheryAColor, textColor = :white),
+        (name = L"\sum_{i\in A_p} A_iP_{\mathrm{eff},i}^A", idx = 5, color = peripheryAHatch, textColor = :black),
         (name = L"\sum_{i\in B} A_iP_{\mathrm{eff},i}^B",   idx = 3, color = interiorColor,  textColor = :black),
         (name = L"\frac{1}{2}\gamma_{AB}L_\mathrm{interface}", idx = 6, color = interfaceColor, textColor = :black),
     ]
