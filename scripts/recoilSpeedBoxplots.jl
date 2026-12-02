@@ -120,7 +120,7 @@ for (simInd,parameterLabel) in enumerate(parameterLabelVec)
 
     tensionAx = Axis(tensionFig[fldmod1(simInd, 3)...],
                     title = parameterLabel,
-                    xlabel = "Total edge tension  (Γ₁P₁ + Γ₂P₂ + Λ)",
+                    xlabel = "Total edge tension  (T₁ + T₂ + Λ)",
                     ylabel = "Recoil speed")
 
     for (label, typeName, colour) in ((0, "AA", AAcolour), (1, "BB", BBcolour), (2, "AB", :grey))

@@ -26,14 +26,14 @@ using DiscreteCalculus
 dateString = "26-09-10-10-49-26"
 # Vector of paths to data we want to calculate from:
  # List of paths to JLD2 files IN ORDER from (O) to (V)
-jld2pathVec = ["data/multipleRuns/26-09-10-10-49-26/(O)/26-09-12-14-42-03_nCells=1273_Λ_AA=-0.2_Λ_AB=-0.2_Λ_BB=-0.2_β=0.0_γ=0.05/frameData/systemData099.jld2", #(O)
+jld2pathVec = ["data/multipleRuns/26-09-10-10-49-26/(O)/26-11-30-13-21-04_nCells=1273_Λ_AA=-0.2_Λ_AB=-0.2_Λ_BB=-0.2_β=0.0_γ=0.05/frameData/systemData040.jld2", #(O)
                 "data/multipleRuns/26-09-10-10-49-26/(P)/26-09-12-13-53-32_nCells=1273_Λ_AA=-0.1_Λ_AB=-0.2_Λ_BB=-0.25_β=0.0_γ=0.05/frameData/systemData099.jld2",#(P)
-                "data/multipleRuns/26-09-10-10-49-26/(Q)/26-09-12-18-25-13_nCells=1273_Λ_AA=-0.1_Λ_AB=-0.2_Λ_BB=-0.3_β=0.0_γ=0.05/frameData/systemData099.jld2",#(Q)
+                "data/multipleRuns/26-09-10-10-49-26/(Q)/26-11-30-13-20-21_nCells=1273_Λ_AA=-0.1_Λ_AB=-0.2_Λ_BB=-0.3_β=0.0_γ=0.05/frameData/systemData017.jld2",#(Q)
                 "data/multipleRuns/26-09-10-10-49-26/(R)/26-09-12-13-39-48_nCells=1273_Λ_AA=-0.15_Λ_AB=-0.2_Λ_BB=-0.3_β=0.0_γ=0.05/frameData/systemData099.jld2",#(R)
                 "data/multipleRuns/26-09-10-10-49-26/(S)/26-09-13-03-46-48_nCells=1169_Λ_AA=-0.3_Λ_AB=-0.2_Λ_BB=-0.3_β=0.0_γ=0.05/frameData/systemData099.jld2",#(S)
-                "data/multipleRuns/26-09-10-10-49-26/(T)/26-09-12-14-02-50_nCells=1273_Λ_AA=-0.3_Λ_AB=-0.2_Λ_BB=-0.15_β=0.0_γ=0.05/frameData/systemData099.jld2",#(T)
+                "data/multipleRuns/26-09-10-10-49-26/(T)/26-11-30-15-28-19_nCells=1273_Λ_AA=-0.3_Λ_AB=-0.2_Λ_BB=-0.15_β=0.0_γ=0.05/frameData/systemData019.jld2",#(T)
                 "data/multipleRuns/26-09-10-10-49-26/(U)/26-11-24-08-44-19_nCells=1273_Λ_AA=-0.3_Λ_AB=-0.2_Λ_BB=-0.1_β=0.0_γ=0.05/frameData/systemData099.jld2",#(U)
-                "data/multipleRuns/26-09-10-10-49-26/(V)/26-09-12-13-57-33_nCells=1273_Λ_AA=-0.25_Λ_AB=-0.2_Λ_BB=-0.1_β=0.0_γ=0.05/frameData/systemData099.jld2",#(V)
+                "data/multipleRuns/26-09-10-10-49-26/(V)/26-11-30-16-15-51_nCells=1273_Λ_AA=-0.25_Λ_AB=-0.2_Λ_BB=-0.1_β=0.0_γ=0.05/frameData/systemData002.jld2",#(V)
                 # "data/multipleRuns/26-09-10-10-49-26/(KRAS V12 TEST 1)/26-10-21-09-55-13_nCells=1273_Λ_AA=-0.325_Λ_AB=-0.2_Λ_BB=-0.075_β=0.0_γ=0.05/frameData/systemData072.jld2",#(KRAS V12 TEST 2)
                 # "data/multipleRuns/26-09-10-10-49-26/(Kappa=0 test 1)/26-10-27-04-36-33_nCells=1273_Λ_AA=-0.25_Λ_AB=-0.2_Λ_BB=-0.25_β=0.0_γ=0.05/frameData/systemData074.jld2", #(Kappa=0 test 1)
                 # "data/multipleRuns/26-09-10-10-49-26/(Kappa=0 test 2)/26-10-27-18-08-57_nCells=1115_Λ_AA=-0.339_Λ_AB=-0.2_Λ_BB=-0.105_β=0.0_γ=0.05/frameData/systemData053.jld2", #(Kappa=0 test 2)
@@ -557,8 +557,8 @@ if calculatePeffBalance
     function fmtval(x)
         s = @sprintf("%.4g", abs(x))
         # wrap in math mode if scientific notation
-        s = occursin("e", s) ? "\$$(replace(s, "e" => "e^{"))}\$" : s
-        return (x >= 0 ? "+ " : "- ") * s
+        s = occursin("e", s) ? "$(replace(s, "e" => "e^{"))}\$" : s*"\$"
+        return (x >= 0 ? "\$+ " : "\$-") * s
     end
 
     rows = []

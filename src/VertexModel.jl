@@ -186,8 +186,8 @@ function vertexModel(;
         # integrator = init(prob, solver; abstol=abstol, reltol=reltol, save_on=false, save_start=false, save_end=true,verbose=true)
         
         if params.β ==0 
-            abstol = 1e-11
-            reltol = 1e-8
+            abstol = 1e-12
+            reltol = 1e-10
             sstol = 1e-7 # set independently (see below)
             solver = Tsit5()
             # Set ODE parameters: 

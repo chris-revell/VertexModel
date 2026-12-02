@@ -92,7 +92,7 @@ end
 # params.Λ_AE = -0.25
 # params.Λ_BE = -0.3
 
-parameterSetLabel = "(T)"
+parameterSetLabel = "(S)"
 # !isdir(datadir("multipleRuns", dateString, parameterSetLabel)) ? mkpath(datadir("multipleRuns", dateString,parameterSetLabel)) : nothing 
 
 γ = params.γ
@@ -158,7 +158,7 @@ parameterSetLabel = "(T)"
 # jldsave(datadir("multipleRuns", dateString, parameterSetLabel, "$(parameterSetLabel)_noGrowthPhase.jld2"); matrices,params,R)
 
 integ3 = vertexModel(# initialSystem = datadir("multipleRuns", dateString, parameterSetLabel, "$(parameterSetLabel)_noGrowthPhase.jld2"),               
-                    initialSystem = "data/sims/charlie-free-boundaries/26-11-30-13-06-41_nCells=1273_Λ_AA=-0.3_Λ_AB=-0.2_Λ_BB=-0.15_β=0.0_γ=0.05/frameData/systemData008.jld2",
+                    initialSystem = "data/sims/charlie-free-boundaries/26-12-01-09-14-15_nCells=1273_Λ_AA=-0.3_Λ_AB=-0.2_Λ_BB=-0.3_β=0.0_γ=0.05/frameData/systemData027.jld2",
                     realCycleTime = 86400.0, 
                     viscousTimeScale = 1000.0,
                     nCycles = 30,
