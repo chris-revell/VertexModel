@@ -774,23 +774,23 @@ if calculateDevBalance
     println("\n\n% ---- LaTeX eigenvalue/angle table ----")
     println(raw"\begin{table}[h]")
     println(raw"\centering\footnotesize")
-    println(raw"\begin{tabular}{c|cc|cc|cc|cc|cc}")
+    println(raw"\begin{tabular}{c|cc|cc|cc|cc|c}")
     println(raw"\hline")
     println(raw"& \multicolumn{2}{c|}{$\sum_{i\in A_b}\mathsf{D}_i^\mathcal{A}$}")
     println(raw"& \multicolumn{2}{c|}{$\sum_{i\in A_p}\mathsf{D}_i^\mathcal{A}$}")
     println(raw"& \multicolumn{2}{c|}{$\sum_{i\in B}\mathsf{D}_i^\mathcal{B}$}")
     println(raw"& \multicolumn{2}{c|}{$\gamma_{\mathcal{A}\mathcal{B}}\mathsf{G}_\mathrm{int}$}")
-    println(raw"& \multicolumn{2}{c}{$\sum_i\mathsf{D}_i$} \\")
-    println(raw"Sim & $|\lambda|$ & $\theta$ (°) & $|\lambda|$ & $\theta$ (°) & $|\lambda|$ & $\theta$ (°) & $|\lambda|$ & $\theta$ (°) & $|\lambda|$ & $\theta$ (°) \\ \hline")
+    println(raw"& $\sum_i\mathsf{D}_i$ \\")
+    println(raw"Sim & $|\lambda|$ & $\theta$ (°) & $|\lambda|$ & $\theta$ (°) & $|\lambda|$ & $\theta$ (°) & $|\lambda|$ & $\theta$ (°) & $|\lambda|$ \\ \hline")
 
     for (label, M_Ab, λ_Ab, θ_Ab, d_Ab, M_Ap, λ_Ap, θ_Ap, d_Ap, M_B, λ_B, θ_B, d_B, M_i, λ_i, θ_i, d_i, M_t, λ_t, θ_t, d_t) in tableRows
-        @printf("%s & \$%.4g\$ & \$%+.1f\$ & \$%.4g\$ & \$%+.1f\$ & \$%.4g\$ & \$%+.1f\$ & \$%.4g\$ & \$%+.1f\$ & \$%.4g\$ & \$%+.1f\$ \\\\\n",
+        @printf("%s & \$%.4g\$ & \$%+.1f\$ & \$%.4g\$ & \$%+.1f\$ & \$%.4g\$ & \$%+.1f\$ & \$%.4g\$ & \$%+.1f\$ & \$%.4g\$ \\\\\n",
                 label,
                 abs(λ_Ab), θ_Ab,
                 abs(λ_Ap), θ_Ap,
                 abs(λ_B),  θ_B,
                 abs(λ_i),  θ_i,
-                abs(λ_t),  θ_t)
+                abs(λ_t))
     end
 
     println(raw"\hline")
