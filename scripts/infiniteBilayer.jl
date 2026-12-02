@@ -537,9 +537,9 @@ function runBilayer(Λ_vec, Λ_AB, Γ, nRepeats)
                 RGB(1.0, 0.0, 0.0)   # red
             ], 256)
             # Colour bar excluding exterior vertices 
-            maxabs3 = maximum(abs.(coupleStresses[[3,4]]))
-            clims3 = (-maxabs3,maxabs3)
-            # clims3 = (-3e-4,3e-4)
+            # maxabs3 = maximum(abs.(coupleStresses[[3,4]]))
+            # clims3 = (-maxabs3,maxabs3)
+            clims3 = (-1e-4,1e-4)
     
             for n in -nRepeats:nRepeats
                 # Apply the periodic transformation to all vertices
@@ -565,10 +565,10 @@ function runBilayer(Λ_vec, Λ_AB, Γ, nRepeats)
                 if n == 0
                     colourA = RGB(255/255, 178/255, 102/255)
                     colourB = RGB(102/255, 178/255, 255/255)
-                    lineWidth = 2
+                    lineWidth = 1
                 else
-                    colourA = RGBA(255/255, 178/255, 102/255, 0.5)
-                    colourB = RGBA(102/255, 178/255, 255/255, 0.5)
+                    colourA = RGBA(255/255, 178/255, 102/255)
+                    colourB = RGBA(102/255, 178/255, 255/255)
                     lineWidth = 1
                 end
     
@@ -616,24 +616,24 @@ function runBilayer(Λ_vec, Λ_AB, Γ, nRepeats)
             end
     
             # Plot the centre of curvature
-            scatter!(
-                ax1,
-                [0.0],
-                [0.0],
-                color = :red,
-                markersize = 10
-            )
+            # scatter!(
+            #     ax1,
+            #     [0.0],
+            #     [0.0],
+            #     color = :red,
+            #     markersize = 10
+            # )
             ax1.title =
                 "Periodic bilayer at the energy minimum for case (Λ_AA,Λ_BB) = $Λ_AA, $Λ_BB"
 
             # Plot the centre of curvature
-            scatter!(
-                ax2,
-                [0.0],
-                [0.0],
-                color = :red,
-                markersize = 10
-            )
+            # scatter!(
+            #     ax2,
+            #     [0.0],
+            #     [0.0],
+            #     color = :red,
+            #     markersize = 10
+            # )
 
             Colorbar(fig_bilayer[1,3],colormap = cmap3, colorrange=clims3, label="Couple Stress", width=Relative(0.05),height=Relative(0.6))
 
@@ -694,7 +694,7 @@ end
 # Vector of Λ values to loop over, [Λ_AA,Λ_BB]
 Λ_AB = -0.2
 Γ=0.05
-nRepeats = 4
+nRepeats = 6
 Λ_vec = [
         [-0.2,-0.2],
         [-0.3,-0.3],
