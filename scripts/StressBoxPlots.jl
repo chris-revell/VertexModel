@@ -645,8 +645,71 @@ if calculatePeffBalance
     end
     println(raw"\end{tabular}")
 
+    # ---- Diverging bar chart of contributions to ΣᵢAᵢPeffᵢ ----
+    # Each simulation is one horizontal bar: negative contributions are stacked leftwards from 0,
+    # positive contributions rightwards. Since the total is ≈ 0, both sides should have equal length.
+    interfaceColor = RGB(0.6, 0.6, 0.6)   # matches :grey used for interfacial terms elsewhere
+    components = [
+        (name = L"\sum_{i\in A_b} A_iP_{\mathrm{eff},i}^A", idx = 4, color = exteriorColor,  textColor = :black),
+        (name = L"\sum_{i\in A_p} A_iP_{\mathrm{eff},i}^A", idx = 5, color = boundaryAColor, textColor = :white),
+        (name = L"\sum_{i\in B} A_iP_{\mathrm{eff},i}^B",   idx = 3, color = interiorColor,  textColor = :black),
+        (name = L"\frac{1}{2}\gamma_{AB}L_\mathrm{interface}", idx = 6, color = interfaceColor, textColor = :black),
+    ]
 
-    
+    nSims     = length(rows)
+    barHeight = 0.6
+    maxExtent = maximum(max(sum(max(r[c.idx], 0) for c in components),
+                            sum(-min(r[c.idx], 0) for c in components)) for r in rows)
+
+    fig = Figure(size = (1000, 90*nSims + 160))
+    ax  = Axis(fig[1, 1],
+        xlabel = L"Contribution to $\sum_i A_iP_{\mathrm{eff},i}$",
+        ylabel = "Simulation",
+        yticks = (1:nSims, [string(r[1]) for r in rows]),
+        yreversed = true,
+        ygridvisible = false)
+
+    for (simIdx, r) in enumerate(rows)
+        posEdge = 0.0
+        negEdge = 0.0
+        nNarrow = 0
+        for c in components
+            v = r[c.idx]
+            v == 0 && continue
+            x0 = v > 0 ? posEdge : negEdge + v
+            v > 0 ? (posEdge += v) : (negEdge += v)
+            poly!(ax, Rect2f(x0, simIdx - barHeight/2, abs(v), barHeight),
+                  color = c.color, strokecolor = :black, strokewidth = 0.5)
+
+            label = @sprintf("%+.3g", v)
+            if abs(v) > 0.08*maxExtent
+                text!(ax, x0 + abs(v)/2, simIdx; text = label, align = (:center, :center),
+                      fontsize = 11, color = c.textColor)
+            else
+                # Too narrow to label inside: alternate above/below the bar
+                nNarrow += 1
+                yOff = isodd(nNarrow) ? -(barHeight/2 + 0.12) : (barHeight/2 + 0.12)
+                text!(ax, x0 + abs(v)/2, simIdx + yOff; text = label, align = (:center, :center),
+                      fontsize = 9, color = :black)
+            end
+        end
+        # Residual total, to show the cancellation
+        scatter!(ax, [r[2]], [simIdx], marker = :diamond, color = :black, markersize = 8)
+        text!(ax, posEdge + 0.02*maxExtent, simIdx; text = @sprintf("Σ = %+.2g", r[2]),
+              align = (:left, :center), fontsize = 10, color = :black)
+    end
+
+    vlines!(ax, [0.0], color = :black, linewidth = 1)
+    xlims!(ax, -1.15*maxExtent, 1.3*maxExtent)
+    ylims!(ax, nSims + 0.7, 0.3)
+
+    Legend(fig[2, 1],
+           [PolyElement(color = c.color, strokecolor = :black, strokewidth = 0.5) for c in components],
+           [c.name for c in components],
+           orientation = :horizontal, framevisible = false)
+
+    save(datadir("multipleRuns", dateString, "PeffBalanceBars.png"), fig)
+    display(fig)
 
 end
 
