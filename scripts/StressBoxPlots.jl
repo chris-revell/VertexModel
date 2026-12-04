@@ -650,8 +650,8 @@ if calculatePeffBalance
     # positive contributions rightwards. Since the total is ≈ 0, both sides should have equal length.
     interfaceColor = RGB(0.6, 0.6, 0.6)   # matches :grey used for interfacial terms elsewhere
     # A periphery: same amber as A bulk, distinguished by diagonal hatching
-    peripheryAHatch = Makie.LinePattern(direction = Vec2f(1, 1), width = 1.5f0, tilesize = (8, 8),
-                                        linecolor = RGBA(0, 0, 0, 0.45), background_color = exteriorColor)
+    peripheryAHatch = Makie.LinePattern(direction = Vec2f(1, 1), width = 2.5f0, tilesize = (8, 8),
+                                        linecolor = RGBA(0, 0, 0, 0.9), background_color = exteriorColor)
     components = [
         (name = L"\sum_{i\in A_b} A_iP_{\mathrm{eff},i}^A", idx = 4, color = exteriorColor,  textColor = :black),
         (name = L"\sum_{i\in A_p} A_iP_{\mathrm{eff},i}^A", idx = 5, color = peripheryAHatch, textColor = :black),
@@ -664,13 +664,19 @@ if calculatePeffBalance
     maxExtent = maximum(max(sum(max(r[c.idx], 0) for c in components),
                             sum(-min(r[c.idx], 0) for c in components)) for r in rows)
 
+    # Font sizes (figure is shown small, so annotations are enlarged)
+    fsAxisLabel = 22; fsTicks = 18; fsLegend = 22
+    fsInBar = 16; fsNarrow = 14; fsTotal = 15
+
     fig = Figure(size = (1000, 90*nSims + 160))
     ax  = Axis(fig[1, 1],
         xlabel = L"Contribution to $\sum_i A_iP_{\mathrm{eff},i}$",
         ylabel = "Simulation",
         yticks = (1:nSims, [string(r[1]) for r in rows]),
         yreversed = true,
-        ygridvisible = false)
+        ygridvisible = false,
+        xlabelsize = fsAxisLabel, ylabelsize = fsAxisLabel,
+        xticklabelsize = fsTicks, yticklabelsize = fsTicks)
 
     for (simIdx, r) in enumerate(rows)
         posEdge = 0.0
@@ -687,29 +693,30 @@ if calculatePeffBalance
             label = @sprintf("%+.3g", v)
             if abs(v) > 0.08*maxExtent
                 text!(ax, x0 + abs(v)/2, simIdx; text = label, align = (:center, :center),
-                      fontsize = 11, color = c.textColor)
+                      fontsize = fsInBar, color = c.textColor)
             else
                 # Too narrow to label inside: alternate above/below the bar
                 nNarrow += 1
-                yOff = isodd(nNarrow) ? -(barHeight/2 + 0.12) : (barHeight/2 + 0.12)
+                yOff = isodd(nNarrow) ? -(barHeight/2 + 0.15) : (barHeight/2 + 0.15)
                 text!(ax, x0 + abs(v)/2, simIdx + yOff; text = label, align = (:center, :center),
-                      fontsize = 9, color = :black)
+                      fontsize = fsNarrow, color = :black)
             end
         end
         # Residual total, to show the cancellation
         scatter!(ax, [r[2]], [simIdx], marker = :diamond, color = :black, markersize = 8)
         text!(ax, posEdge + 0.02*maxExtent, simIdx; text = @sprintf("Σ = %+.2g", r[2]),
-              align = (:left, :center), fontsize = 10, color = :black)
+              align = (:left, :center), fontsize = fsTotal, color = :black)
     end
 
     vlines!(ax, [0.0], color = :black, linewidth = 1)
-    xlims!(ax, -1.15*maxExtent, 1.3*maxExtent)
+    xlims!(ax, -1.15*maxExtent, 1.4*maxExtent)
     ylims!(ax, nSims + 0.7, 0.3)
 
     Legend(fig[2, 1],
            [PolyElement(color = c.color, strokecolor = :black, strokewidth = 0.5) for c in components],
            [c.name for c in components],
-           orientation = :horizontal, framevisible = false)
+           orientation = :horizontal, framevisible = false,
+           labelsize = fsLegend, patchsize = (30, 20))
 
     save(datadir("multipleRuns", dateString, "PeffBalanceBars.png"), fig)
     display(fig)
