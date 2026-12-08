@@ -752,7 +752,7 @@ if calculateDevBalance
     end
 
     # Simulations shown in the interface-orientation figure
-    devPlotSims = ["Q", "R", "S", "T", "U"]
+    devPlotSims = ["Q", "R", "S", "T"]
     devPlotData = []
 
     tableRows = []
@@ -846,7 +846,7 @@ if calculateDevBalance
                 clusterCentre     = sum(cellPositions[bCells]) / length(bCells),
                 glyphs            = glyphs,
                 cellDiameter      = sqrt(sum(cellAreas)/nCells),
-                tensors           = (A = D_A_bulk + D_A_periph, B = D_B, int = D_int),
+                tensors           = (Ab = D_A_bulk, Ap = D_A_periph, B = D_B, int = D_int),
             ))
         end
 
@@ -914,7 +914,7 @@ if calculateDevBalance
     # ---- Figure: competing principal stress axes at the A–B interface ----
     # Each tensor is traceless, so its principal axis (eigenvalue +λ) is drawn as a pair of opposite
     # arrows; the axis has no sign, so both directions are drawn.
-    # (a) Cell by cell: each cell on the interface carries an arrow pair along its own principal axis
+    # (a) Cell by cell: each cell on the interface carries a black arrow pair along its own principal axis
     #     (length ∝ λᵢ, one scale for all simulations) and is filled by the angle between that axis
     #     and the local interface direction (green = parallel, purple = perpendicular).
     # (b) The same three axes normalised by the largest in that simulation, labelled with
@@ -926,11 +926,12 @@ if calculateDevBalance
         panelSize = 320   # px per map panel; the figure is sized to fit the panels
         nPlot = length(devPlotData)
 
-        interfaceArrowColor = RGB(0.45, 0.45, 0.45)   # grey, as for the interfacial term in PeffBalance
+        interfaceArrowColor = RGB(0.3, 0.3, 0.3)   # dark grey: the interfacial term (grey in PeffBalance)
         arrowComponents = [
-            (key = :int, name = L"\gamma_{AB}\mathrm{G}_\mathrm{int}", color = interfaceArrowColor),
-            (key = :A,   name = L"\sum_{i\in A}\mathrm{D}_i^A",        color = boundaryAColor),
-            (key = :B,   name = L"\sum_{i\in B}\mathrm{D}_i^B",        color = boundaryBColor),
+            (key = :int, name = L"\gamma_{AB}\mathrm{G}_\mathrm{int}",   color = interfaceArrowColor, linestyle = :solid),
+            (key = :Ab,  name = L"\sum_{i\in A_b}\mathrm{D}_i^A",        color = boundaryAColor,      linestyle = :solid),
+            (key = :Ap,  name = L"\sum_{i\in A_p}\mathrm{D}_i^A",        color = boundaryAColor,      linestyle = :dash),
+            (key = :B,   name = L"\sum_{i\in B}\mathrm{D}_i^B",          color = boundaryBColor,      linestyle = :solid),
         ]
 
         faded(c) = RGBA(red(c), green(c), blue(c), 0.4)
@@ -939,13 +940,14 @@ if calculateDevBalance
 
         # refLength: length of the longest arrow in the panel; shorter arrows get smaller heads
         # so a weak component still reads as an arrow rather than a blob
-        function drawAxisPair!(ax, centre, M, scale, color, refLength; arrowsize = 18, linewidth = 4)
+        function drawAxisPair!(ax, centre, M, scale, color, refLength; arrowsize = 18, linewidth = 4, linestyle = :solid)
             λ, v = principalAxis(M)
             λ > 0 || return
             u = scale * λ .* v
             headScale = clamp(norm(u) / (0.3*refLength), 0.35, 1.0)
             arrows!(ax, fill(Point2f(centre...), 2), [Vec2f(u...), Vec2f((-u)...)],
-                    color = color, linewidth = linewidth*headScale, arrowsize = arrowsize*headScale)
+                    color = color, linewidth = linewidth*headScale, arrowsize = arrowsize*headScale,
+                    linestyle = linestyle)
         end
 
         bbox(d) = (first.(d.interfaceSegments), last.(d.interfaceSegments))
@@ -976,8 +978,7 @@ if calculateDevBalance
                   strokecolor = (:black, 0.5), strokewidth = 0.5)
             linesegments!(axA, d.interfaceSegments, color = :black, linewidth = 2.5)
             for g in d.glyphs
-                drawAxisPair!(axA, g.centre, g.λ * g.dir * g.dir', glyphScale,
-                              g.label == 0 ? boundaryAColor : boundaryBColor,
+                drawAxisPair!(axA, g.centre, g.λ * g.dir * g.dir', glyphScale, :black,
                               glyphScale * λmaxCells; arrowsize = 9, linewidth = 2.5)
             end
             xs, ys = bbox(d)
@@ -992,20 +993,37 @@ if calculateDevBalance
                           color = (:grey, 0.5), linewidth = 1, linestyle = :dot)
             λmax_k = maximum(principalAxis(d.tensors[c.key])[1] for c in arrowComponents)
             θs = Dict{Symbol,Float64}()
-            for c in arrowComponents
+            # Interface direction as a full-width band behind everything (direction only), so it
+            # stays visible even when the interface term is weak; its arrow on top carries magnitude
+            _, vInt = principalAxis(d.tensors[:int])
+            lines!(axB, [Point2f((-vInt)...), Point2f(vInt...)],
+                   color = (interfaceArrowColor, 0.3), linewidth = 16)
+            # Interface term drawn last, thicker and with a white outline, so it sits on top
+            for c in sort(arrowComponents, by = c -> c.key == :int)
                 λ, v = principalAxis(d.tensors[c.key])
-                drawAxisPair!(axB, Point2f(0, 0), d.tensors[c.key], 1/λmax_k, c.color, 1.0)
+                if c.key == :int
+                    drawAxisPair!(axB, Point2f(0, 0), d.tensors[c.key], 1/λmax_k, :white, 1.0;
+                                  linewidth = 11, arrowsize = 28)
+                    drawAxisPair!(axB, Point2f(0, 0), d.tensors[c.key], 1/λmax_k, c.color, 1.0;
+                                  linewidth = 6, arrowsize = 22)
+                else
+                    drawAxisPair!(axB, Point2f(0, 0), d.tensors[c.key], 1/λmax_k, c.color, 1.0;
+                                  linestyle = c.linestyle)
+                end
                 θs[c.key] = axialθ(v)
                 vUp = v[2] >= 0 ? v : -v                        # label the upper-half arrow tip
-                text!(axB, Point2f(((max(λ/λmax_k, 0.35) + 0.2) .* vUp)...);   # keep labels of short arrows off the centre
+                # interface label sits on the lower half of its band; others beyond their arrow tip
+                labelPos = c.key == :int ? 0.6 .* (-vUp) .+ 0.17 .* SVector(vUp[2], -vUp[1]) :
+                                           (max(λ/λmax_k, 0.35) + 0.2) .* vUp
+                text!(axB, Point2f(labelPos...);
                       text = @sprintf("%.0f°", θs[c.key]), color = c.color,
                       fontsize = fsAngle, align = (:center, :center))
             end
             limits!(axB, -1.35, 1.35, -1.35, 1.35)
 
             Label(fig[3, k],
-                  @sprintf("A vs interface: %.0f°\nB vs interface: %.0f°",
-                           axialΔ(θs[:A], θs[:int]), axialΔ(θs[:B], θs[:int])),
+                  @sprintf("A bulk vs interface: %.0f°\nA periph. vs interface: %.0f°\nB vs interface: %.0f°",
+                           axialΔ(θs[:Ab], θs[:int]), axialΔ(θs[:Ap], θs[:int]), axialΔ(θs[:B], θs[:int])),
                   fontsize = fsDiff, justification = :center)
         end
 
@@ -1018,7 +1036,11 @@ if calculateDevBalance
         Label(fig[2, 1, TopLeft()], "(b)", fontsize = fsPanel, font = :bold, padding = (0, 10, 10, 0))
 
         Legend(fig[4, 1:nPlot],
-               [[LineElement(color = c.color, linewidth = 5) for c in arrowComponents];
+               [[c.key == :int ?
+                    [LineElement(color = (interfaceArrowColor, 0.3), linewidth = 16),
+                     LineElement(color = c.color, linewidth = 6)] :
+                    LineElement(color = c.color, linestyle = c.linestyle, linewidth = 5)
+                 for c in arrowComponents];
                 LineElement(color = :black, linewidth = 2.5)],
                [[c.name for c in arrowComponents]; "A–B interface"],
                orientation = :horizontal, framevisible = false,
