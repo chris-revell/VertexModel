@@ -188,6 +188,8 @@ function vertexModel(;
         if params.β ==0 
             abstol = 1e-12
             reltol = 1e-10
+            # abstol = 1e-9
+            # reltol=1e-7
             sstol = 1e-7 # set independently (see below)
             solver = Tsit5()
             # Set ODE parameters: 
