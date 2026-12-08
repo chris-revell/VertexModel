@@ -744,6 +744,17 @@ if calculateDevBalance
                  M[1,1], M[1,2], M[2,1], M[2,2])
     end
 
+    # Principal (largest-eigenvalue) axis of a 2×2 symmetric tensor. For a traceless tensor the
+    # eigenvalues are ±λ, so this returns λ ≥ 0 and its unit eigenvector (sign is arbitrary: axial).
+    function principalAxis(M)
+        evals, evecs = eigen(Symmetric(Matrix(M)))
+        return evals[2], SVector(evecs[1,2], evecs[2,2])
+    end
+
+    # Simulations shown in the interface-orientation figure
+    devPlotSims = ["Q", "R", "S", "T", "U"]
+    devPlotData = []
+
     tableRows = []
 
     println(repeat("-", 75))
@@ -759,7 +770,8 @@ if calculateDevBalance
         @unpack nCells, nEdges, Λ_AA, Λ_BB, Λ_AB, γ = params
         @unpack cellAreas, cellPerimeters, cellTensions,
                 cellLabels, edgeLabels, edgeLengths, Λs,
-                B, B̄, Aᵀ, A, edgeTangents, boundaryEdges = matrices
+                B, B̄, Aᵀ, A, edgeTangents, boundaryEdges,
+                cellPositions, cellVertexOrders, edgeMidpoints = matrices
 
         peripheryCells = unique(getindex.(
             findall(x -> x != 0, @view(B[:, findall(x -> x != 0, boundaryEdges)])), 1))
@@ -772,6 +784,7 @@ if calculateDevBalance
         D_A_periph = zeros(2,2)
         D_B        = zeros(2,2)
         D_total    = zeros(2,2)
+        D_cells    = [zeros(2,2) for _ in 1:nCells]   # per-cell deviatoric stress, for the orientation figure
 
         for i in 1:nCells
 
@@ -794,6 +807,7 @@ if calculateDevBalance
             if cellLabels[i] == 0
                 T_eff_A = cellTensions[i] * (cellPerimeters[i] + Λ_AA/(2*γ))
                 D_i = T_eff_A * (OP_i - 0.5*cellPerimeters[i]*I₂)
+                D_cells[i] = D_i
                 if i in peripheryCells
                     D_A_periph += D_i
                 else
@@ -801,7 +815,8 @@ if calculateDevBalance
                 end
             elseif cellLabels[i] == 1
                 T_eff_B = cellTensions[i] * (cellPerimeters[i] + Λ_BB/(2*γ))
-                D_B += T_eff_B * (OP_i - 0.5*cellPerimeters[i]*I₂)
+                D_cells[i] = T_eff_B * (OP_i - 0.5*cellPerimeters[i]*I₂)
+                D_B += D_cells[i]
             end
         end
 
@@ -809,6 +824,31 @@ if calculateDevBalance
         L_int    = sum(edgeLengths[j] for j in intEdges)
         γ_AB     = Λ_AB - (Λ_AA + Λ_BB)/2
         D_int    = γ_AB * (sum(OP[j] for j in intEdges; init=zero(SMatrix{2,2,Float64})) - 0.5*L_int*I₂)
+
+        if parameterSetLabel in devPlotSims
+            bCells = findall(==(1), cellLabels)
+            # Interface cells: own principal stress axis, and the local interface direction from
+            # the principal axis of Σ tⱼtⱼᵀ/lⱼ over that cell's own interface edges
+            intEdgeSet = Set(intEdges)
+            interfaceCells = unique(getindex.(findall(!iszero, @view(B[:, intEdges])), 1))
+            glyphs = map(interfaceCells) do i
+                λ, v = principalAxis(D_cells[i])
+                G_local = sum(OP[j] for j in findall(!iszero, B[i, :]) if j in intEdgeSet)
+                _, w = principalAxis(G_local)
+                (cell = i, centre = cellPositions[i], dir = v, λ = λ, interfaceDir = w, label = cellLabels[i])
+            end
+            push!(devPlotData, (
+                label             = parameterSetLabel,
+                polygons          = [Point2f.(R[cellVertexOrders[i]]) for i in 1:nCells],
+                cellLabels        = copy(cellLabels),
+                interfaceSegments = [Point2f(edgeMidpoints[j] .+ s .* 0.5 .* edgeTangents[j])
+                                     for j in intEdges for s in (-1, 1)],
+                clusterCentre     = sum(cellPositions[bCells]) / length(bCells),
+                glyphs            = glyphs,
+                cellDiameter      = sqrt(sum(cellAreas)/nCells),
+                tensors           = (A = D_A_bulk + D_A_periph, B = D_B, int = D_int),
+            ))
+        end
 
         println("\n $parameterSetLabel")
         λ_Ab, θ_Ab = tensorSummary("ΣDᵢ (A bulk)",   D_A_bulk)
@@ -870,5 +910,124 @@ if calculateDevBalance
     println(raw"\end{tabular}")
     println(raw"\caption{Principal eigenvalue $|\lambda|$ and orientation $\theta$ of each deviatoric stress component, measured from the x-axis.}")
     println(raw"\end{table}")
+
+    # ---- Figure: competing principal stress axes at the A–B interface ----
+    # Each tensor is traceless, so its principal axis (eigenvalue +λ) is drawn as a pair of opposite
+    # arrows; the axis has no sign, so both directions are drawn.
+    # (a) Cell by cell: each cell on the interface carries an arrow pair along its own principal axis
+    #     (length ∝ λᵢ, one scale for all simulations) and is filled by the angle between that axis
+    #     and the local interface direction (green = parallel, purple = perpendicular).
+    # (b) The same three axes normalised by the largest in that simulation, labelled with
+    #     θ ∈ [0°, 180°) from the x-axis, to compare directions. Below: the angle between the A and B
+    #     axes and the interface axis (0° = parallel, 90° = perpendicular).
+    if !isempty(devPlotData)
+
+        fsTitle = 26; fsLegend = 22; fsPanel = 28; fsAngle = 18; fsDiff = 18
+        panelSize = 320   # px per map panel; the figure is sized to fit the panels
+        nPlot = length(devPlotData)
+
+        interfaceArrowColor = RGB(0.45, 0.45, 0.45)   # grey, as for the interfacial term in PeffBalance
+        arrowComponents = [
+            (key = :int, name = L"\gamma_{AB}\mathrm{G}_\mathrm{int}", color = interfaceArrowColor),
+            (key = :A,   name = L"\sum_{i\in A}\mathrm{D}_i^A",        color = boundaryAColor),
+            (key = :B,   name = L"\sum_{i\in B}\mathrm{D}_i^B",        color = boundaryBColor),
+        ]
+
+        faded(c) = RGBA(red(c), green(c), blue(c), 0.4)
+        axialθ(v) = mod(atand(v[2], v[1]), 180)               # direction of an axis, in [0°, 180°)
+        axialΔ(θ1, θ2) = abs(mod(θ1 - θ2 + 90, 180) - 90)      # angle between two axes, in [0°, 90°]
+
+        # refLength: length of the longest arrow in the panel; shorter arrows get smaller heads
+        # so a weak component still reads as an arrow rather than a blob
+        function drawAxisPair!(ax, centre, M, scale, color, refLength; arrowsize = 18, linewidth = 4)
+            λ, v = principalAxis(M)
+            λ > 0 || return
+            u = scale * λ .* v
+            headScale = clamp(norm(u) / (0.3*refLength), 0.35, 1.0)
+            arrows!(ax, fill(Point2f(centre...), 2), [Vec2f(u...), Vec2f((-u)...)],
+                    color = color, linewidth = linewidth*headScale, arrowsize = arrowsize*headScale)
+        end
+
+        bbox(d) = (first.(d.interfaceSegments), last.(d.interfaceSegments))
+
+        # Shared scale for (a): the largest λᵢ over all panels ↦ an arrow pair one cell diameter long
+        λmaxCells  = maximum(g.λ for d in devPlotData for g in d.glyphs)
+        glyphScale = 0.5 * devPlotData[1].cellDiameter / λmaxCells
+        alignmentMap = cgrad([RGB(0.45, 0.75, 0.45), RGB(1, 1, 1), RGB(0.65, 0.45, 0.80)])
+
+        circlePts = [Point2f(cos(t), sin(t)) for t in range(0, 2π, length = 200)]
+
+        fig = Figure()
+
+        for (k, d) in enumerate(devPlotData)
+
+            # (a) interface shape with arrows on a shared scale
+            axA = Axis(fig[1, k], aspect = DataAspect(), width = panelSize, height = panelSize,
+                       title = d.label, titlesize = fsTitle)
+            hidedecorations!(axA); hidespines!(axA)
+            interfaceSet = Set(g.cell for g in d.glyphs)
+            others = [i for i in eachindex(d.polygons) if !(i in interfaceSet)]
+            poly!(axA, d.polygons[others],
+                  color = [faded(d.cellLabels[i] == 0 ? exteriorColor : interiorColor) for i in others],
+                  strokecolor = (:black, 0.2), strokewidth = 0.5)
+            poly!(axA, [d.polygons[g.cell] for g in d.glyphs],
+                  color = [axialΔ(axialθ(g.dir), axialθ(g.interfaceDir)) for g in d.glyphs],
+                  colormap = alignmentMap, colorrange = (0, 90),
+                  strokecolor = (:black, 0.5), strokewidth = 0.5)
+            linesegments!(axA, d.interfaceSegments, color = :black, linewidth = 2.5)
+            for g in d.glyphs
+                drawAxisPair!(axA, g.centre, g.λ * g.dir * g.dir', glyphScale,
+                              g.label == 0 ? boundaryAColor : boundaryBColor,
+                              glyphScale * λmaxCells; arrowsize = 9, linewidth = 2.5)
+            end
+            xs, ys = bbox(d)
+            pad = 2.0 * d.cellDiameter
+            limits!(axA, minimum(xs) - pad, maximum(xs) + pad, minimum(ys) - pad, maximum(ys) + pad)
+
+            # (b) directions, normalised within this simulation
+            axB = Axis(fig[2, k], aspect = DataAspect(), width = 0.8*panelSize, height = 0.8*panelSize)
+            hidedecorations!(axB); hidespines!(axB)
+            lines!(axB, circlePts, color = (:grey, 0.5), linewidth = 1)
+            linesegments!(axB, [Point2f(-1, 0), Point2f(1, 0), Point2f(0, -1), Point2f(0, 1)],
+                          color = (:grey, 0.5), linewidth = 1, linestyle = :dot)
+            λmax_k = maximum(principalAxis(d.tensors[c.key])[1] for c in arrowComponents)
+            θs = Dict{Symbol,Float64}()
+            for c in arrowComponents
+                λ, v = principalAxis(d.tensors[c.key])
+                drawAxisPair!(axB, Point2f(0, 0), d.tensors[c.key], 1/λmax_k, c.color, 1.0)
+                θs[c.key] = axialθ(v)
+                vUp = v[2] >= 0 ? v : -v                        # label the upper-half arrow tip
+                text!(axB, Point2f(((max(λ/λmax_k, 0.35) + 0.2) .* vUp)...);   # keep labels of short arrows off the centre
+                      text = @sprintf("%.0f°", θs[c.key]), color = c.color,
+                      fontsize = fsAngle, align = (:center, :center))
+            end
+            limits!(axB, -1.35, 1.35, -1.35, 1.35)
+
+            Label(fig[3, k],
+                  @sprintf("A vs interface: %.0f°\nB vs interface: %.0f°",
+                           axialΔ(θs[:A], θs[:int]), axialΔ(θs[:B], θs[:int])),
+                  fontsize = fsDiff, justification = :center)
+        end
+
+        Colorbar(fig[1, nPlot+1], colormap = alignmentMap, colorrange = (0, 90),
+                 ticks = ([0, 45, 90], ["0° (parallel)", "45°", "90° (perp.)"]),
+                 label = "Cell axis vs interface", labelsize = fsLegend, ticklabelsize = fsLegend - 4,
+                 height = panelSize)
+
+        Label(fig[1, 1, TopLeft()], "(a)", fontsize = fsPanel, font = :bold, padding = (0, 10, 10, 0))
+        Label(fig[2, 1, TopLeft()], "(b)", fontsize = fsPanel, font = :bold, padding = (0, 10, 10, 0))
+
+        Legend(fig[4, 1:nPlot],
+               [[LineElement(color = c.color, linewidth = 5) for c in arrowComponents];
+                LineElement(color = :black, linewidth = 2.5)],
+               [[c.name for c in arrowComponents]; "A–B interface"],
+               orientation = :horizontal, framevisible = false,
+               labelsize = fsLegend, patchsize = (40, 20))
+
+        resize_to_layout!(fig)
+
+        save(datadir("multipleRuns", dateString, "DevStressOrientation.png"), fig)
+        display(fig)
+    end
 
 end
