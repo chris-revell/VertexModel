@@ -993,13 +993,11 @@ if calculateDevBalance
                           color = (:grey, 0.5), linewidth = 1, linestyle = :dot)
             λmax_k = maximum(principalAxis(d.tensors[c.key])[1] for c in arrowComponents)
             θs = Dict{Symbol,Float64}()
-            # Interface direction as a full-width band behind everything (direction only), so it
-            # stays visible even when the interface term is weak; its arrow on top carries magnitude
-            _, vInt = principalAxis(d.tensors[:int])
-            lines!(axB, [Point2f((-vInt)...), Point2f(vInt...)],
-                   color = (interfaceArrowColor, 0.3), linewidth = 16)
+            # A zero interface term (e.g. γ_AB = 0) has no direction: draw nothing for it
+            interfaceIsZero = principalAxis(d.tensors[:int])[1] <= 1e-8 * λmax_k
             # Interface term drawn last, thicker and with a white outline, so it sits on top
             for c in sort(arrowComponents, by = c -> c.key == :int)
+                c.key == :int && interfaceIsZero && continue
                 λ, v = principalAxis(d.tensors[c.key])
                 if c.key == :int
                     drawAxisPair!(axB, Point2f(0, 0), d.tensors[c.key], 1/λmax_k, :white, 1.0;
@@ -1012,7 +1010,7 @@ if calculateDevBalance
                 end
                 θs[c.key] = axialθ(v)
                 vUp = v[2] >= 0 ? v : -v                        # label the upper-half arrow tip
-                # interface label sits on the lower half of its band; others beyond their arrow tip
+                # interface label on the lower half of its axis (its arrow is often short); others beyond their tip
                 labelPos = c.key == :int ? 0.6 .* (-vUp) .+ 0.17 .* SVector(vUp[2], -vUp[1]) :
                                            (max(λ/λmax_k, 0.35) + 0.2) .* vUp
                 text!(axB, Point2f(labelPos...);
@@ -1022,6 +1020,7 @@ if calculateDevBalance
             limits!(axB, -1.35, 1.35, -1.35, 1.35)
 
             Label(fig[3, k],
+                  interfaceIsZero ? "Interface term is zero" :
                   @sprintf("A bulk vs interface: %.0f°\nA periph. vs interface: %.0f°\nB vs interface: %.0f°",
                            axialΔ(θs[:Ab], θs[:int]), axialΔ(θs[:Ap], θs[:int]), axialΔ(θs[:B], θs[:int])),
                   fontsize = fsDiff, justification = :center)
@@ -1036,10 +1035,7 @@ if calculateDevBalance
         Label(fig[2, 1, TopLeft()], "(b)", fontsize = fsPanel, font = :bold, padding = (0, 10, 10, 0))
 
         Legend(fig[4, 1:nPlot],
-               [[c.key == :int ?
-                    [LineElement(color = (interfaceArrowColor, 0.3), linewidth = 16),
-                     LineElement(color = c.color, linewidth = 6)] :
-                    LineElement(color = c.color, linestyle = c.linestyle, linewidth = 5)
+               [[LineElement(color = c.color, linestyle = c.linestyle, linewidth = c.key == :int ? 6 : 5)
                  for c in arrowComponents];
                 LineElement(color = :black, linewidth = 2.5)],
                [[c.name for c in arrowComponents]; "A–B interface"],
